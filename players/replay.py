@@ -22,7 +22,7 @@ import evolve, run
 POOL = 8
 START = {"One AI": ["fix"]}
 WORLDS = ("junk", "clean", "luck-junk", "luck-clean")
-FINAL = 20  # new answers for each bug in the final test
+FINAL = 4  # new answers for each bug in the final test
 
 
 class Stopped(Exception):

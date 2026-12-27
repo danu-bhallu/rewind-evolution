@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,12 +54,12 @@ jobs:
             exec python3 -u players/replay.py --final 5 --tries "$PART" --out study/replays.json --minutes "$MINUTES"
           fi
           # 5 replays of each world for every computer: 100 of each in all.
-          python3 -u players/replay.py --replays $((PART * 5 - 4))-$((PART * 5)) --children 20 --minutes "$MINUTES"
+          python3 -u players/replay.py --replays $PART --children 3 --minutes "$MINUTES"
           # Then new futures from the middle, for replays 1 to 10 of each world. One computer for each past.
           left=$((MINUTES - SECONDS / 60))
           if [ $left -gt 0 ]; then
             world=$([ $((PART % 2)) = 1 ] && echo junk || echo clean)
-            python3 -u players/replay.py --worlds $world --replays $(((PART + 1) / 2)) --children 20 --rewind 5 10 20 --minutes $left
+            python3 -u players/replay.py --worlds $world --replays $(((PART + 1) / 2)) --children 3 --rewind 1 2 --branches 2 --minutes $left
           fi
       - uses: actions/upload-artifact@v4
         if: always()

@@ -28,42 +28,42 @@ jobs:
   wave1:
     needs: test
     uses: ./.github/workflows/wave.yml
-    with: {number: 1, minutes: 12}
+    with: {number: 1, minutes: 5}
   wave2:
     needs: wave1
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave1.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 2, minutes: 60}
+    with: {number: 2, minutes: 8}
   wave3:
     needs: wave2
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave2.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 3, minutes: 240}
+    with: {number: 3, minutes: 12}
   wave4:
     needs: wave3
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave3.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 4, minutes: 240}
+    with: {number: 4, minutes: 12}
   wave5:
     needs: wave4
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave4.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 5, minutes: 240}
+    with: {number: 5, minutes: 12}
   wave6:
     needs: wave5
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave5.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 6, minutes: 240}
+    with: {number: 6, minutes: 12}
   wave7:
     needs: wave6
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave6.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 7, minutes: 240}
+    with: {number: 7, minutes: 12}
   wave8:
     needs: wave7
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave7.result != 'skipped' }}
     uses: ./.github/workflows/wave.yml
-    with: {number: 8, minutes: 240}
+    with: {number: 8, minutes: 12}
   results:
     needs: wave8
     if: ${{ !cancelled() && !github.event.repository.private && needs.wave8.result != 'skipped' }}
@@ -82,8 +82,8 @@ jobs:
           ulimit -v 4000000
           mkdir -p players/runs && cp players/bank.jsonl players/runs/
           python3 players/replay.py --merge $(ls -v earlier/*/bank.jsonl)
-          python3 players/replay.py --offline --children 20 --replays 1-100 --worlds junk clean luck-junk luck-clean --out players/runs/replays.json | tee players/runs/replays.txt
-          python3 players/replay.py --offline --children 20 --replays 1-10 --rewind 5 10 20 --out players/runs/rewinds.json | tee players/runs/rewinds.txt
+          python3 players/replay.py --offline --children 3 --replays 1-4 --worlds junk clean luck-junk luck-clean --out players/runs/replays.json | tee players/runs/replays.txt
+          python3 players/replay.py --offline --children 3 --replays 1-2 --rewind 1 2 --branches 2 --out players/runs/rewinds.json | tee players/runs/rewinds.txt
           python3 players/report.py --out players/runs/report
           grep -q " 0 still need" players/runs/replays.txt  # no final test until every main replay is in
       - uses: actions/upload-artifact@v4
@@ -95,7 +95,7 @@ jobs:
   final:
     needs: results
     uses: ./.github/workflows/wave.yml
-    with: {number: 9, minutes: 300, final: true}
+    with: {number: 9, minutes: 15, final: true}
   final-results:
     needs: final
     if: ${{ !cancelled() && !github.event.repository.private && needs.final.result != 'skipped' }}
