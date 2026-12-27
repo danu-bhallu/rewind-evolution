@@ -83,3 +83,5 @@ Written by each person before seeing results.
 - This is an extra question. It doesn't change the other three.
 
 **27 December 2026, before the main study: the same result on every computer.** A program that returns a Python set could print it in a different order each time, so computers could disagree about the same program. Python's order is now fixed, and all computers use the same version. We tested the whole chain with a tiny race of 6 bugs, 4 replays and 3 children. Its results aren't used.
+
+**27 December 2026, during the first rounds and before we looked at any results: the secret bugs are locked.** Aarav finished the 20 secret bugs and won't change them from here on. They are in his private project, at commit `f4c988552c8d922d7a99053a5febe8a1422fead7`. When we publish them, anyone can check that this ID still matches.
