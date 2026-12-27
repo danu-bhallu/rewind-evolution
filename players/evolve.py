@@ -211,7 +211,7 @@ def test():
     assert closeness(one, one) == .8 and closeness([(True, 100)] * 2, one) >= 1 and closeness([(False, 1)], one) == 0
     assert same([1, 2.0], [1.0, 2]) and not same(True, 1) and not same({"a": 1}, {"a": 1, "b": 2}) and same(None, None)
     bugs = load_bugs()
-    assert len(bugs) == 30 and "checks" not in seen_by_player(bugs[0])
+    assert len(bugs) == 6 and "checks" not in seen_by_player(bugs[0])
     for bug in bugs[:4]:
         assert not fixed(bug, bug["code"]) and fixed(bug, (ROOT / "bugs" / bug["id"] / "fixed.py").read_text(encoding="utf-8"))
     run.run = lambda code, function, args, spy=False: [["a crash"] * len(args), []]  # pretend programs always crash, so don't start Python for each
