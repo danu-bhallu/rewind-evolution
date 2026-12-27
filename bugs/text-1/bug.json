@@ -1,0 +1,23 @@
+{
+  "id": "text-1",
+  "title": "Shouting headline",
+  "topic": "text",
+  "paper": "practice",
+  "level": 1,
+  "function": "headline",
+  "should": "Make the first letter of every word a capital. Leave all the other letters exactly as they were.",
+  "checks": [
+    {"args": ["hello world"], "expect": "Hello World"},
+    {"args": ["the NASA report"], "expect": "The NASA Report"},
+    {"args": [""], "expect": ""},
+    {"args": ["iPhone sale"], "expect": "IPhone Sale"},
+    {"args": ["a"], "expect": "A"},
+    {"args": ["HELLO"], "expect": "HELLO"},
+    {"args": ["Hello World"], "expect": "Hello World"},
+    {"args": ["one two three four"], "expect": "One Two Three Four"},
+    {"args": ["my iPad and MacBook"], "expect": "My IPad And MacBook"},
+    {"args": ["x y z"], "expect": "X Y Z"},
+    {"args": ["eBay sells PCs"], "expect": "EBay Sells PCs"},
+    {"args": ["mcDonald"], "expect": "McDonald"}
+  ]
+}

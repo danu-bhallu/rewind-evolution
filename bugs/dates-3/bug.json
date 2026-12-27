@@ -1,0 +1,23 @@
+{
+  "id": "dates-3",
+  "title": "Double booked",
+  "topic": "dates",
+  "paper": "retired",
+  "level": 2,
+  "function": "overlaps",
+  "should": "Say whether two meetings overlap. Each has a start and end in minutes. Meetings that only touch, where one ends as the other starts, don't overlap.",
+  "checks": [
+    {"args": [60, 120, 90, 150], "expect": true},
+    {"args": [60, 120, 120, 180], "expect": false},
+    {"args": [90, 100, 60, 200], "expect": true},
+    {"args": [60, 200, 90, 100], "expect": true},
+    {"args": [0, 30, 60, 90], "expect": false},
+    {"args": [120, 180, 60, 120], "expect": false},
+    {"args": [60, 120, 119, 180], "expect": true},
+    {"args": [119, 180, 60, 120], "expect": true},
+    {"args": [60, 120, 60, 120], "expect": true},
+    {"args": [60, 120, 60, 90], "expect": true},
+    {"args": [90, 120, 60, 120], "expect": true},
+    {"args": [60, 90, 0, 30], "expect": false}
+  ]
+}

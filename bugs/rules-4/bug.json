@@ -1,0 +1,23 @@
+{
+  "id": "rules-4",
+  "title": "Times before plus",
+  "topic": "rules",
+  "paper": "retired",
+  "level": 3,
+  "function": "calculate",
+  "should": "Work out a sum given as a list, such as [2, '+', 3, '*', 4]. It uses +, - and *. Multiplying comes before adding and taking away.",
+  "checks": [
+    {"args": [[2, "*", 3, "+", 1]], "expect": 7},
+    {"args": [[2, "+", 3, "*", 4]], "expect": 14},
+    {"args": [[10, "-", 2, "*", 3]], "expect": 4},
+    {"args": [[5]], "expect": 5},
+    {"args": [[1, "-", 1, "-", 1]], "expect": -1},
+    {"args": [[1, "+", 2, "*", 3, "*", 2]], "expect": 13},
+    {"args": [[3, "*", 4]], "expect": 12},
+    {"args": [[10, "-", 2, "+", 3]], "expect": 11},
+    {"args": [[2, "*", 3, "-", 4, "*", 5]], "expect": -14},
+    {"args": [[0, "*", 5, "+", 2]], "expect": 2},
+    {"args": [[2, "*", 2, "*", 2]], "expect": 8},
+    {"args": [[20, "-", 2, "*", 3, "-", 4]], "expect": 10}
+  ]
+}

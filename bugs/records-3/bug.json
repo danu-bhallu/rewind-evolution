@@ -1,0 +1,24 @@
+{
+  "id": "records-3",
+  "title": "Settings wiped out",
+  "topic": "records",
+  "paper": "retired",
+  "level": 3,
+  "function": "merge_settings",
+  "should": "Combine default settings with custom ones. Custom values win. When both sides have a group of settings under the same name, combine the groups the same way. Don't change either input.",
+  "keep_inputs": true,
+  "checks": [
+    {"args": [{"a": 1}, {"b": 2}], "expect": {"a": 1, "b": 2}},
+    {"args": [{"font": {"size": 12, "bold": false}}, {"font": {"size": 14}}], "expect": {"font": {"size": 14, "bold": false}}},
+    {"args": [{"a": {"b": {"c": 1, "d": 2}}}, {"a": {"b": {"c": 9}}}], "expect": {"a": {"b": {"c": 9, "d": 2}}}},
+    {"args": [{"a": {"b": 1}}, {"a": 5}], "expect": {"a": 5}},
+    {"args": [{"a": 5}, {"a": {"b": 1}}], "expect": {"a": {"b": 1}}},
+    {"args": [{}, {}], "expect": {}},
+    {"args": [{"a": 1}, {}], "expect": {"a": 1}},
+    {"args": [{}, {"a": {"b": 2}}], "expect": {"a": {"b": 2}}},
+    {"args": [{"a": 1}, {"a": 2}], "expect": {"a": 2}},
+    {"args": [{"font": {"size": 12}}, {"font": {"bold": true}}], "expect": {"font": {"size": 12, "bold": true}}},
+    {"args": [{"a": true}, {"a": false}], "expect": {"a": false}},
+    {"args": [{"x": {"p": 1}, "y": {"q": 2}}, {"y": {"r": 3}}], "expect": {"x": {"p": 1}, "y": {"q": 2, "r": 3}}}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "grids-4",
+  "title": "Splitting islands",
+  "topic": "grids",
+  "paper": "retired",
+  "level": 3,
+  "function": "count_islands",
+  "should": "Count the islands on a map. 1 is land and 0 is water. Land joined up, down, left or right is the same island.",
+  "checks": [
+    {"args": [[[1, 0], [0, 1]]], "expect": 2},
+    {"args": [[[0, 1], [1, 1]]], "expect": 1},
+    {"args": [[[0]]], "expect": 0},
+    {"args": [[[1, 0, 1], [1, 1, 1]]], "expect": 1},
+    {"args": [[[1, 1], [0, 1]]], "expect": 1},
+    {"args": [[[0, 0, 0], [0, 0, 0]]], "expect": 0},
+    {"args": [[[1]]], "expect": 1},
+    {"args": [[[1, 1], [1, 1]]], "expect": 1},
+    {"args": [[[1, 0, 1, 0, 1]]], "expect": 3},
+    {"args": [[[1], [0], [1]]], "expect": 2},
+    {"args": [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]], "expect": 5},
+    {"args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], "expect": 1}
+  ]
+}

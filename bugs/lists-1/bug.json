@@ -1,0 +1,23 @@
+{
+  "id": "lists-1",
+  "title": "The lost leftovers",
+  "topic": "lists",
+  "paper": "practice",
+  "level": 1,
+  "function": "chunk",
+  "should": "Split a list into groups of the given size. The last group may be smaller.",
+  "checks": [
+    {"args": [[1, 2, 3, 4], 2], "expect": [[1, 2], [3, 4]]},
+    {"args": [[1, 2, 3, 4, 5], 2], "expect": [[1, 2], [3, 4], [5]]},
+    {"args": [[], 3], "expect": []},
+    {"args": [[1, 2, 3], 5], "expect": [[1, 2, 3]]},
+    {"args": [[1, 2, 3], 1], "expect": [[1], [2], [3]]},
+    {"args": [[1, 2, 3], 3], "expect": [[1, 2, 3]]},
+    {"args": [[1, 2, 3, 4, 5, 6], 3], "expect": [[1, 2, 3], [4, 5, 6]]},
+    {"args": [[1, 2, 3, 4, 5, 6, 7], 3], "expect": [[1, 2, 3], [4, 5, 6], [7]]},
+    {"args": [[1, 2, 3, 4, 5], 3], "expect": [[1, 2, 3], [4, 5]]},
+    {"args": [[9], 1], "expect": [[9]]},
+    {"args": [["a", "a", "a"], 2], "expect": [["a", "a"], ["a"]]},
+    {"args": [[0, 0, 0, 0], 4], "expect": [[0, 0, 0, 0]]}
+  ]
+}

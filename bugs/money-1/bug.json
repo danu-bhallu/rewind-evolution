@@ -1,0 +1,23 @@
+{
+  "id": "money-1",
+  "title": "The missing cent",
+  "topic": "money",
+  "paper": "practice",
+  "level": 1,
+  "function": "split_bill",
+  "should": "Split a bill in cents as evenly as possible. If it doesn't divide evenly, the first people each pay one extra cent. The shares must add up to the total.",
+  "checks": [
+    {"args": [100, 4], "expect": [25, 25, 25, 25]},
+    {"args": [1000, 3], "expect": [334, 333, 333]},
+    {"args": [5, 3], "expect": [2, 2, 1]},
+    {"args": [0, 2], "expect": [0, 0]},
+    {"args": [1, 3], "expect": [1, 0, 0]},
+    {"args": [7, 1], "expect": [7]},
+    {"args": [10, 4], "expect": [3, 3, 2, 2]},
+    {"args": [11, 4], "expect": [3, 3, 3, 2]},
+    {"args": [3, 3], "expect": [1, 1, 1]},
+    {"args": [2, 5], "expect": [1, 1, 0, 0, 0]},
+    {"args": [999, 2], "expect": [500, 499]},
+    {"args": [1001, 10], "expect": [101, 100, 100, 100, 100, 100, 100, 100, 100, 100]}
+  ]
+}

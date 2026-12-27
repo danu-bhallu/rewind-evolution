@@ -1,0 +1,23 @@
+{
+  "id": "text-5",
+  "title": "Secret code",
+  "topic": "text",
+  "paper": "practice",
+  "level": 2,
+  "function": "shift_letters",
+  "should": "Move every English letter along the alphabet by the shift, going round from z back to a. The shift can be negative. Capitals stay capitals, and everything else stays the same.",
+  "checks": [
+    {"args": ["abc", 1], "expect": "bcd"},
+    {"args": ["xyz", 3], "expect": "abc"},
+    {"args": ["Hi, Zed!", 2], "expect": "Jk, Bgf!"},
+    {"args": ["bcd", -1], "expect": "abc"},
+    {"args": ["a", 52], "expect": "a"},
+    {"args": ["", 5], "expect": ""},
+    {"args": ["ABC", 0], "expect": "ABC"},
+    {"args": ["XYZ", 3], "expect": "ABC"},
+    {"args": ["abc", -3], "expect": "xyz"},
+    {"args": ["Zz", 1], "expect": "Aa"},
+    {"args": ["a1 b2!", 1], "expect": "b1 c2!"},
+    {"args": ["Az", -27], "expect": "Zy"}
+  ]
+}

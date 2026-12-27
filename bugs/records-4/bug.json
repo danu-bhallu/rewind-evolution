@@ -1,0 +1,23 @@
+{
+  "id": "records-4",
+  "title": "Absent isn't zero",
+  "topic": "records",
+  "paper": "retired",
+  "level": 2,
+  "function": "team_averages",
+  "should": "Return each team's average score. A score of None means the person was absent, so leave them out. If everyone in a team was absent, its average is None.",
+  "checks": [
+    {"args": [[{"team": "red", "score": 4}, {"team": "red", "score": 6}]], "expect": {"red": 5}},
+    {"args": [[{"team": "red", "score": 4}, {"team": "red", "score": null}]], "expect": {"red": 4}},
+    {"args": [[{"team": "red", "score": 0}, {"team": "red", "score": 4}]], "expect": {"red": 2}},
+    {"args": [[{"team": "blue", "score": null}]], "expect": {"blue": null}},
+    {"args": [[]], "expect": {}},
+    {"args": [[{"team": "red", "score": 1}, {"team": "red", "score": 2}]], "expect": {"red": 1.5}},
+    {"args": [[{"team": "red", "score": 3}, {"team": "blue", "score": 5}]], "expect": {"red": 3, "blue": 5}},
+    {"args": [[{"team": "red", "score": null}, {"team": "red", "score": null}]], "expect": {"red": null}},
+    {"args": [[{"team": "red", "score": null}, {"team": "blue", "score": 4}]], "expect": {"red": null, "blue": 4}},
+    {"args": [[{"team": "red", "score": 0}]], "expect": {"red": 0}},
+    {"args": [[{"team": "red", "score": null}, {"team": "red", "score": 6}, {"team": "red", "score": 2}]], "expect": {"red": 4}},
+    {"args": [[{"team": "red", "score": 4}, {"team": "blue", "score": null}, {"team": "red", "score": 8}, {"team": "blue", "score": 10}]], "expect": {"red": 6, "blue": 10}}
+  ]
+}

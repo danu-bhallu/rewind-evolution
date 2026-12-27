@@ -1,0 +1,23 @@
+{
+  "id": "grids-1",
+  "title": "Tipped on its side",
+  "topic": "grids",
+  "paper": "practice",
+  "level": 1,
+  "function": "flip",
+  "should": "Turn the rows of a grid into columns. The grid can be any rectangle and always has at least one row.",
+  "checks": [
+    {"args": [[[1, 2], [3, 4]]], "expect": [[1, 3], [2, 4]]},
+    {"args": [[[1, 2, 3], [4, 5, 6]]], "expect": [[1, 4], [2, 5], [3, 6]]},
+    {"args": [[[1], [2]]], "expect": [[1, 2]]},
+    {"args": [[[7]]], "expect": [[7]]},
+    {"args": [[[1, 2, 3]]], "expect": [[1], [2], [3]]},
+    {"args": [[[1], [2], [3]]], "expect": [[1, 2, 3]]},
+    {"args": [[[1, 2], [3, 4], [5, 6]]], "expect": [[1, 3, 5], [2, 4, 6]]},
+    {"args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], "expect": [[1, 4, 7], [2, 5, 8], [3, 6, 9]]},
+    {"args": [[[0, 0], [0, 1]]], "expect": [[0, 0], [0, 1]]},
+    {"args": [[["a", "b", "c"], ["d", "e", "f"]]], "expect": [["a", "d"], ["b", "e"], ["c", "f"]]},
+    {"args": [[[1, 1], [2, 2]]], "expect": [[1, 2], [1, 2]]},
+    {"args": [[[1, 2, 3, 4], [5, 6, 7, 8]]], "expect": [[1, 5], [2, 6], [3, 7], [4, 8]]}
+  ]
+}

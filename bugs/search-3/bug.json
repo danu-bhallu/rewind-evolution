@@ -1,0 +1,23 @@
+{
+  "id": "search-3",
+  "title": "Tied on the leaderboard",
+  "topic": "search",
+  "paper": "retired",
+  "level": 2,
+  "function": "leaderboard",
+  "should": "Return the players' names from highest score to lowest. Players with the same score go in alphabetical order.",
+  "checks": [
+    {"args": [[{"name": "Ana", "score": 3}, {"name": "Bo", "score": 9}]], "expect": ["Bo", "Ana"]},
+    {"args": [[{"name": "Cy", "score": 5}, {"name": "Al", "score": 5}]], "expect": ["Al", "Cy"]},
+    {"args": [[]], "expect": []},
+    {"args": [[{"name": "B", "score": 1}, {"name": "A", "score": 1}, {"name": "C", "score": 2}]], "expect": ["C", "A", "B"]},
+    {"args": [[{"name": "Ana", "score": 3}]], "expect": ["Ana"]},
+    {"args": [[{"name": "Ana", "score": 1}, {"name": "Bo", "score": 2}, {"name": "Cy", "score": 3}]], "expect": ["Cy", "Bo", "Ana"]},
+    {"args": [[{"name": "Ana", "score": 3}, {"name": "Bo", "score": 2}, {"name": "Cy", "score": 1}]], "expect": ["Ana", "Bo", "Cy"]},
+    {"args": [[{"name": "Cy", "score": 0}, {"name": "Bo", "score": 0}, {"name": "Ana", "score": 0}]], "expect": ["Ana", "Bo", "Cy"]},
+    {"args": [[{"name": "Zed", "score": 10}, {"name": "Ana", "score": 9}]], "expect": ["Zed", "Ana"]},
+    {"args": [[{"name": "Ana", "score": -1}, {"name": "Bo", "score": 0}]], "expect": ["Bo", "Ana"]},
+    {"args": [[{"name": "Bo", "score": 5}, {"name": "Ana", "score": 5}, {"name": "Di", "score": 7}, {"name": "Cy", "score": 7}]], "expect": ["Cy", "Di", "Ana", "Bo"]},
+    {"args": [[{"name": "Al", "score": 10}, {"name": "Bo", "score": 9}, {"name": "Cy", "score": 100}]], "expect": ["Cy", "Al", "Bo"]}
+  ]
+}

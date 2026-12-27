@@ -1,0 +1,23 @@
+{
+  "id": "dates-1",
+  "title": "The year 2000",
+  "topic": "dates",
+  "paper": "practice",
+  "level": 1,
+  "function": "is_leap_year",
+  "should": "Say whether a year is a leap year. Years divisible by 4 are, except centuries, unless the century divides by 400.",
+  "checks": [
+    {"args": [2024], "expect": true},
+    {"args": [1900], "expect": false},
+    {"args": [2000], "expect": true},
+    {"args": [2023], "expect": false},
+    {"args": [2400], "expect": true},
+    {"args": [1600], "expect": true},
+    {"args": [2100], "expect": false},
+    {"args": [1996], "expect": true},
+    {"args": [2022], "expect": false},
+    {"args": [800], "expect": true},
+    {"args": [2200], "expect": false},
+    {"args": [2004], "expect": true}
+  ]
+}

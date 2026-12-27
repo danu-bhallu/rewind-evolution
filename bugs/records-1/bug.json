@@ -1,0 +1,23 @@
+{
+  "id": "records-1",
+  "title": "No city given",
+  "topic": "records",
+  "paper": "practice",
+  "level": 1,
+  "function": "group_names",
+  "should": "Group people's names by the chosen field. If someone doesn't have that field, put them under 'unknown'.",
+  "checks": [
+    {"args": [[{"name": "Ana", "city": "Pune"}, {"name": "Bo", "city": "Pune"}], "city"], "expect": {"Pune": ["Ana", "Bo"]}},
+    {"args": [[{"name": "Ana", "city": "Pune"}, {"name": "Bo"}], "city"], "expect": {"Pune": ["Ana"], "unknown": ["Bo"]}},
+    {"args": [[], "city"], "expect": {}},
+    {"args": [[{"name": "Ana"}], "city"], "expect": {"unknown": ["Ana"]}},
+    {"args": [[{"name": "Ana", "city": "Pune"}, {"name": "Bo", "city": "Delhi"}, {"name": "Cy", "city": "Pune"}], "city"], "expect": {"Pune": ["Ana", "Cy"], "Delhi": ["Bo"]}},
+    {"args": [[{"name": "Ana"}, {"name": "Bo"}], "city"], "expect": {"unknown": ["Ana", "Bo"]}},
+    {"args": [[{"name": "Ana", "city": "Pune", "job": "cook"}, {"name": "Bo", "city": "Pune", "job": "pilot"}], "job"], "expect": {"cook": ["Ana"], "pilot": ["Bo"]}},
+    {"args": [[{"name": "Ana", "job": "cook"}, {"name": "Bo", "city": "Pune"}], "job"], "expect": {"cook": ["Ana"], "unknown": ["Bo"]}},
+    {"args": [[{"name": "Bo"}, {"name": "Cy", "city": "Pune"}], "city"], "expect": {"unknown": ["Bo"], "Pune": ["Cy"]}},
+    {"args": [[{"name": "Ana", "city": "Pune"}, {"name": "Ana", "city": "Pune"}], "city"], "expect": {"Pune": ["Ana", "Ana"]}},
+    {"args": [[{"name": "Ana", "city": "Pune"}, {"name": "Bo"}, {"name": "Cy", "city": "Delhi"}, {"name": "Di"}], "city"], "expect": {"Pune": ["Ana"], "unknown": ["Bo", "Di"], "Delhi": ["Cy"]}},
+    {"args": [[{"name": "Ana", "city": "unknown"}, {"name": "Bo"}], "city"], "expect": {"unknown": ["Ana", "Bo"]}}
+  ]
+}

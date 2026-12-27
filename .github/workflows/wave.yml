@@ -1,0 +1,92 @@
+# One wave of the full study: 20 computers each do their own part, then one computer puts all their answers together.
+name: Wave
+on:
+  workflow_call:
+    inputs:
+      number: {type: number, required: true}
+      minutes: {type: number, required: true}
+      final: {type: boolean, default: false}  # the final test of the winners, not more replays
+permissions:
+  contents: read
+jobs:
+  play:
+    if: ${{ !github.event.repository.private }}  # 20 computers would eat a private project's free minutes in an hour or so
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: mkdir -p players/runs && cp players/bank.jsonl players/runs/
+      - uses: actions/download-artifact@v4
+        if: inputs.number > 1
+        with:
+          pattern: bank-*
+          path: earlier
+      - uses: actions/download-artifact@v4
+        if: inputs.final
+        with:
+          name: study
+          path: study
+      - name: Install Ollama and the small AI
+        timeout-minutes: 15
+        run: |
+          if [ -d earlier ]; then python3 players/replay.py --merge $(ls -v earlier/*/bank.jsonl); fi
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/ollama.tar.zst" https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst
+          echo "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99  $RUNNER_TEMP/ollama.tar.zst" | sha256sum -c
+          mkdir "$RUNNER_TEMP/ollama"
+          tar --zstd -xf "$RUNNER_TEMP/ollama.tar.zst" -C "$RUNNER_TEMP/ollama" --exclude='*cuda*'
+          nohup "$RUNNER_TEMP/ollama/bin/ollama" serve > players/runs/ollama.log 2>&1 &
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:11434/api/version
+          for try in 1 2 3; do "$RUNNER_TEMP/ollama/bin/ollama" pull qwen2.5-coder:3b 2>/dev/null && break; sleep 20; done
+      - name: Replay
+        env:
+          PART: ${{ matrix.part }}
+          MINUTES: ${{ inputs.minutes }}
+          FINAL: ${{ inputs.final }}
+        run: |
+          ulimit -v 4000000  # 4 GB, so a runaway program can't push the AI out of memory
+          if [ "$FINAL" = true ]; then  # one of the 20 tries for every computer
+            exec python3 -u players/replay.py --final 5 --tries "$PART" --out study/replays.json --minutes "$MINUTES"
+          fi
+          # 5 replays of each world for every computer: 100 of each in all.
+          python3 -u players/replay.py --replays $((PART * 5 - 4))-$((PART * 5)) --children 20 --minutes "$MINUTES"
+          # Then new futures from the middle, for replays 1 to 10 of each world. One computer for each past.
+          left=$((MINUTES - SECONDS / 60))
+          if [ $left -gt 0 ]; then
+            world=$([ $((PART % 2)) = 1 ] && echo junk || echo clean)
+            python3 -u players/replay.py --worlds $world --replays $(((PART + 1) / 2)) --children 20 --rewind 5 10 20 --minutes $left
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true  # or a repeated job fails here
+          name: part-${{ inputs.number }}-${{ matrix.part }}
+          path: |
+            players/runs/bank.jsonl
+            players/runs/ollama.log
+  merge:
+    needs: play
+    if: ${{ !cancelled() && !github.event.repository.private }}  # one broken computer must not lose the other 19's answers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{bank-*,part-${{ inputs.number }}-*}'
+          path: parts
+      - run: |
+          mkdir -p players/runs && cp players/bank.jsonl players/runs/
+          python3 players/replay.py --merge $(ls -v parts/bank-*/bank.jsonl 2>/dev/null) $(ls -v parts/part-*/bank.jsonl)
+      - uses: actions/upload-artifact@v4
+        with:
+          overwrite: true  # or a repeated job fails here
+          name: bank-${{ inputs.number }}
+          path: players/runs/bank.jsonl

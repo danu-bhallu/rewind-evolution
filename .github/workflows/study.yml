@@ -1,0 +1,123 @@
+# The full study on 20 computers at once: 100 replays of each world, and new futures from the middle of 10 of each.
+# To start it, add a line to players/start-study.txt. It only runs in a public project, where GitHub's computers are free.
+# All computers use the same Ubuntu, so they have the same Python: another one could word an error differently.
+# When every replay is finished, the 5 most common winners play the final test, 600 new tries each.
+# Waves get longer, because at first all computers need the same answers. When nothing is left to ask, a wave ends early.
+name: Study
+on:
+  push:
+    paths: [players/start-study.txt]
+permissions:
+  contents: read
+concurrency: study
+jobs:
+  test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          test -s players/RESEARCH-PLAN.md  # the plan must be public before the first result
+          python3 players/run.py --test
+          python3 players/evolve.py --test
+          python3 players/replay.py --test
+          python3 players/report.py --test
+  wave1:
+    needs: test
+    uses: ./.github/workflows/wave.yml
+    with: {number: 1, minutes: 12}
+  wave2:
+    needs: wave1
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave1.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 2, minutes: 60}
+  wave3:
+    needs: wave2
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave2.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 3, minutes: 240}
+  wave4:
+    needs: wave3
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave3.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 4, minutes: 240}
+  wave5:
+    needs: wave4
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave4.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 5, minutes: 240}
+  wave6:
+    needs: wave5
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave5.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 6, minutes: 240}
+  wave7:
+    needs: wave6
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave6.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 7, minutes: 240}
+  wave8:
+    needs: wave7
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave7.result != 'skipped' }}
+    uses: ./.github/workflows/wave.yml
+    with: {number: 8, minutes: 240}
+  results:
+    needs: wave8
+    if: ${{ !cancelled() && !github.event.repository.private && needs.wave8.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350  # it runs every program of the whole study again
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bank-*
+          path: earlier
+      - run: |
+          set -o pipefail  # or tee would hide a crash
+          ulimit -v 4000000
+          mkdir -p players/runs && cp players/bank.jsonl players/runs/
+          python3 players/replay.py --merge $(ls -v earlier/*/bank.jsonl)
+          python3 players/replay.py --offline --children 20 --replays 1-100 --worlds junk clean luck-junk luck-clean --out players/runs/replays.json | tee players/runs/replays.txt
+          python3 players/replay.py --offline --children 20 --replays 1-10 --rewind 5 10 20 --out players/runs/rewinds.json | tee players/runs/rewinds.txt
+          python3 players/report.py --out players/runs/report
+          grep -q " 0 still need" players/runs/replays.txt  # no final test until every main replay is in
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true  # or a repeated job fails here
+          name: study
+          path: players/runs
+  final:
+    needs: results
+    uses: ./.github/workflows/wave.yml
+    with: {number: 9, minutes: 300, final: true}
+  final-results:
+    needs: final
+    if: ${{ !cancelled() && !github.event.repository.private && needs.final.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{study,bank-9}'
+          path: got
+      - run: |
+          set -o pipefail
+          ulimit -v 4000000
+          mkdir -p players/runs && cp got/study/replays.json got/study/rewinds.json got/bank-9/bank.jsonl players/runs/
+          python3 players/replay.py --offline --final 5 --out players/runs/replays.json | tee players/runs/final.txt
+          python3 players/report.py --out players/runs/report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true  # or a repeated job fails here
+          name: final
+          path: players/runs

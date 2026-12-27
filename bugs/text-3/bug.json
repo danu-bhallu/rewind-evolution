@@ -1,0 +1,23 @@
+{
+  "id": "text-3",
+  "title": "Too long for the label",
+  "topic": "text",
+  "paper": "retired",
+  "level": 1,
+  "function": "shorten",
+  "should": "If the text is longer than the limit, cut it and add '...' so that the whole result, dots included, is exactly the limit. Otherwise return it unchanged. The limit is always 3 or more.",
+  "checks": [
+    {"args": ["Hello there", 8], "expect": "Hello..."},
+    {"args": ["short", 5], "expect": "short"},
+    {"args": ["abcdef", 3], "expect": "..."},
+    {"args": ["abcdefgh", 7], "expect": "abcd..."},
+    {"args": ["abcd", 3], "expect": "..."},
+    {"args": ["abc", 3], "expect": "abc"},
+    {"args": ["", 3], "expect": ""},
+    {"args": ["abcdefgh", 8], "expect": "abcdefgh"},
+    {"args": ["abcdefghi", 8], "expect": "abcde..."},
+    {"args": ["abcde", 4], "expect": "a..."},
+    {"args": ["hi", 10], "expect": "hi"},
+    {"args": ["one two three", 10], "expect": "one two..."}
+  ]
+}

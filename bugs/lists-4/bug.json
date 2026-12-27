@@ -1,0 +1,23 @@
+{
+  "id": "lists-4",
+  "title": "Round the table",
+  "topic": "lists",
+  "paper": "retired",
+  "level": 2,
+  "function": "rotate",
+  "should": "Move every item to the right by the given number of steps. Items that fall off the end come back at the start. Steps can be bigger than the list, but never negative.",
+  "checks": [
+    {"args": [[1, 2, 3, 4], 1], "expect": [4, 1, 2, 3]},
+    {"args": [[1, 2, 3], 5], "expect": [2, 3, 1]},
+    {"args": [[], 3], "expect": []},
+    {"args": [[1, 2, 3], 0], "expect": [1, 2, 3]},
+    {"args": [[1, 2, 3], 4], "expect": [3, 1, 2]},
+    {"args": [[1, 2, 3, 4], 2], "expect": [3, 4, 1, 2]},
+    {"args": [[1, 2, 3, 4], 3], "expect": [2, 3, 4, 1]},
+    {"args": [[1, 2, 3], 3], "expect": [1, 2, 3]},
+    {"args": [[1, 2, 3], 6], "expect": [1, 2, 3]},
+    {"args": [[7], 5], "expect": [7]},
+    {"args": [[1, 2], 1], "expect": [2, 1]},
+    {"args": [[1, 1, 2], 1], "expect": [2, 1, 1]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "rules-1",
+  "title": "Password bouncer",
+  "topic": "rules",
+  "paper": "practice",
+  "level": 1,
+  "function": "good_password",
+  "should": "A good password has at least 8 characters, at least one digit and at least one capital letter.",
+  "checks": [
+    {"args": ["LongEnough9"], "expect": true},
+    {"args": ["Abcdefg1"], "expect": true},
+    {"args": ["abcdefg12"], "expect": false},
+    {"args": ["Abcdefghi"], "expect": false},
+    {"args": ["Abcdef1"], "expect": false},
+    {"args": [""], "expect": false},
+    {"args": ["12345678"], "expect": false},
+    {"args": ["ABCDEFG1"], "expect": true},
+    {"args": ["1Abcdefg"], "expect": true},
+    {"args": ["Abc def 1"], "expect": true},
+    {"args": ["password"], "expect": false},
+    {"args": ["A1"], "expect": false}
+  ]
+}

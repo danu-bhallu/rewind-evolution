@@ -1,0 +1,23 @@
+{
+  "id": "grids-5",
+  "title": "Going round in circles",
+  "topic": "grids",
+  "paper": "retired",
+  "level": 2,
+  "function": "can_reach",
+  "should": "Say whether you can get from start to goal by following the links. Links go one way and may form loops. A place can always reach itself.",
+  "checks": [
+    {"args": [{"a": ["b"], "b": ["c"]}, "a", "c"], "expect": true},
+    {"args": [{"a": ["b"], "b": ["a"]}, "a", "z"], "expect": false},
+    {"args": [{"a": []}, "a", "a"], "expect": true},
+    {"args": [{"a": ["b"]}, "b", "a"], "expect": false},
+    {"args": [{"a": ["b", "c"], "b": [], "c": ["d"], "d": []}, "a", "d"], "expect": true},
+    {"args": [{"a": ["b"], "b": ["c"], "c": ["a"]}, "c", "b"], "expect": true},
+    {"args": [{"a": ["b"], "b": ["a"], "c": ["a"]}, "a", "c"], "expect": false},
+    {"args": [{"a": ["a"], "b": ["a"]}, "a", "b"], "expect": false},
+    {"args": [{"a": ["b"], "b": ["c"], "c": ["d"], "d": ["e"], "e": []}, "a", "e"], "expect": true},
+    {"args": [{"a": ["b"], "b": []}, "a", "b"], "expect": true},
+    {"args": [{"a": ["b"], "b": ["a"]}, "b", "b"], "expect": true},
+    {"args": [{"a": ["b"], "b": [], "c": ["d"], "d": []}, "a", "d"], "expect": false}
+  ]
+}
