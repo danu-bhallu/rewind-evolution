@@ -2,7 +2,7 @@
 
 Evolves small teams of AIs that fix broken programs, and replays the same evolution with different luck.
 
-*Nothing has been run for the study yet, so there are no results here.*
+*The study started on 27 December 2026. There are no results yet. [The plan](players/RESEARCH-PLAN.md) was written before the first one.*
 
 By Danish and Aarav.
 
