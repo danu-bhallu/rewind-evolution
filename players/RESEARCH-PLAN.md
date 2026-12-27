@@ -62,7 +62,7 @@ From searches on 25, 26 and 27 December 2026. We search again before we publish.
 Written by each person before seeing results.
 
 - Danish: a team with Doubter (`doubt`) in it wins most often, and most replays end with different designs. Written on 26 December 2026, before the main study started.
-- Aarav: not in yet when the study started. We add it with its date, and he writes it before looking at any results.
+- Aarav: most replays end with the same team, useless steps hurt, the winner is decided in the middle, and a team with Dreamer (`dream`) wins most often. Sent on 27 December 2026 at 20:59 Indian time, 8 minutes after the study started and before its first round was finished.
 
 ## Changes to this plan
 
