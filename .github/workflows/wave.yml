@@ -6,6 +6,7 @@ on:
       number: {type: number, required: true}
       minutes: {type: number, required: true}
       final: {type: boolean, default: false}  # the final test of the winners, not more replays
+      secret: {type: boolean, default: false}  # with final: on the secret bugs
 permissions:
   contents: read
 jobs:
@@ -32,6 +33,11 @@ jobs:
         with:
           name: study
           path: study
+      - uses: actions/download-artifact@v4
+        if: inputs.secret
+        with:
+          name: secret-bugs
+          path: secret-bugs
       - name: Install Ollama and the small AI
         timeout-minutes: 15
         run: |
@@ -48,10 +54,11 @@ jobs:
           PART: ${{ matrix.part }}
           MINUTES: ${{ inputs.minutes }}
           FINAL: ${{ inputs.final }}
+          BUGS: ${{ inputs.secret && '--bugs secret-bugs' || '' }}
         run: |
           ulimit -v 4000000  # 4 GB, so a runaway program can't push the AI out of memory
           if [ "$FINAL" = true ]; then  # one of the 20 tries for every computer
-            exec python3 -u players/replay.py --final 5 --tries "$PART" --out study/replays.json --minutes "$MINUTES"
+            exec python3 -u players/replay.py --final 5 $BUGS --tries "$PART" --out study/replays.json --minutes "$MINUTES"
           fi
           # 5 replays of each world for every computer: 100 of each in all.
           python3 -u players/replay.py --replays $((PART * 5 - 4))-$((PART * 5)) --children 20 --minutes "$MINUTES"

@@ -4,6 +4,7 @@
     python players/replay.py ... --rewind 5 10 15 --branches 10     also rewinds each replay to its middle
     python players/replay.py --final 5 --out replays.json     plays its 5 most common winners 600 more times each
     python players/replay.py --final 5 --tries 3 ...           only the 3rd of the 20 tries, to share the work between computers
+    python players/replay.py --final 5 --bugs FOLDER ...       plays other bugs instead, such as the secret ones
     python players/replay.py ... --offline      uses only saved answers, so anyone can repeat it without an AI
     python players/replay.py --merge a.jsonl b.jsonl --bank bank.jsonl
     python players/replay.py --test             checks this file, without an AI
@@ -229,6 +230,7 @@ def main():
     p.add_argument("--rewind", nargs="+", type=int, default=[], help="also rewind to these children")
     p.add_argument("--branches", type=int, default=10, help="new futures for each middle rewind")
     p.add_argument("--final", type=int, default=0, help="only play this many of the most common winners in --out again")
+    p.add_argument("--bugs", type=pathlib.Path, help="with --final: play the bugs in this folder instead, such as the secret ones")
     p.add_argument("--tries", default=f"1-{FINAL}", help="which tries of the final test")
     p.add_argument("--model", default=run.MODEL)
     p.add_argument("--minutes", type=float, default=1e9)
@@ -255,8 +257,8 @@ def main():
     run.run, mark = remember(run.run), remember(evolve.fixed)
     span = lambda text: range(int(text.split("-")[0]), int(text.split("-")[-1]) + 1)
     if a.final:
-        results, missing = final_test(json.loads(a.out.read_text(encoding="utf-8")), a.final, span(a.tries), evolve.load_bugs(), library, bank.ask, mark)
-        a.out.with_name("final.json").write_text(json.dumps(results), encoding="utf-8")
+        results, missing = final_test(json.loads(a.out.read_text(encoding="utf-8")), a.final, span(a.tries), evolve.load_bugs(a.bugs), library, bank.ask, mark)
+        a.out.with_name("secret.json" if a.bugs else "final.json").write_text(json.dumps(results), encoding="utf-8")
         for r in results:
             print(f"{' > '.join(r['design'])}: {r['fixed']}/{r['tries']} fixed, {r['tokens']} tokens, score {r['score']}, won {r['wins']} replays")
         if missing:

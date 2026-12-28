@@ -3,7 +3,7 @@
     python players/report.py --from players/runs --out report
     python players/report.py --test
 
-It reads replays.json, and rewinds.json and final.json if they are there. --note is written on every chart.
+It reads replays.json, and rewinds.json, final.json and secret.json if they are there. --note is written on every chart.
 """
 import argparse, collections, functools, html, json, pathlib, random, statistics
 import evolve, replay
@@ -170,7 +170,7 @@ def short(design, most=36):
     return design if len(design) <= most else design[:most - 1].rsplit(" > ", 1)[0] + " > …"
 
 
-def write(done, rewinds, final, library, out, note="", plan=""):
+def write(done, rewinds, final, library, out, note="", plan="", secret=None):
     out.mkdir(parents=True, exist_ok=True)
     draw = lambda name, picture: (out / f"{name}.svg").write_text(picture, encoding="utf-8", newline="\n")
     found, junk, locked = repeats(done), junk_or_clean(done), lock_in(rewinds)
@@ -218,22 +218,28 @@ def write(done, rewinds, final, library, out, note="", plan=""):
         parts.append("## 3. When is the winner decided?\n\n" + "\n".join(told) + "\n\n![Agreement for each rewind point](lock-in.svg)\n\n"
             + table(["World", "Rewound to", "Two futures agree", "95% interval"], [[w, f"child {s}", f"{v[0]:.0f}%", f"{max(0, v[1]):.0f}% to {min(100, v[2]):.0f}%"] for w, x in locked.items() for s, v in x["rates"].items()]))
 
-    if final:
+    def winners_test(name, final, title, where, moral, about):
         sure = beats(final)
         good = [t for t, (low, _) in zip(final[1:], sure[1:]) if low > ONE_AI]
-        verdict = (f"{len(good)} of the {len(final) - 1} most common winners beat One AI on new answers." if good
-                   else "**None of the most common winners clearly beat One AI on new answers, so this evolution found nothing useful.**")
+        verdict = (f"{len(good)} of the {len(final) - 1} most common winners beat One AI on {where}." if good
+                   else f"**None of the most common winners clearly beat One AI on {where}{moral}.**")
         short_answers.insert(len(short_answers) if good else 0, verdict)  # the plan: if it found nothing useful, we say that first
         names = ["One AI" if i == 0 else " > ".join(t["design"]) for i, t in enumerate(final)]
         if len(final) > 1:
-            draw("final", ranges("Final test: score on new answers", [(short(n), t["score"], *s) for n, t, s in zip(names[1:], final[1:], sure[1:])], ONE_AI, note))
-        parts.append(f"## 4. Are the winners really better?\n\n{verdict}\n\n" + ("![Scores in the final test](final.svg)\n\n" if len(final) > 1 else "")
+            draw(name, ranges(f"{title}: score on {where}", [(short(n), t["score"], *s) for n, t, s in zip(names[1:], final[1:], sure[1:])], ONE_AI, note))
+        parts.append(f"## {title}\n\n{verdict}\n\n" + (f"![Scores of the winners]({name}.svg)\n\n" if len(final) > 1 else "")
             + table(["Team", "Replays won", "Fixed", "Tokens for each fix", "Score", "99% interval"],
                     [[f"`{n}`", t["wins"], f"{t['fixed']} of {t['tries']}", f"{t['tokens'] / t['fixed']:,.0f}" if t["fixed"] else "none fixed", f"{t['score']:.2f}", "" if i == 0 else f"{s[0]:.2f} to {s[1]:.2f}"]
                      for i, (n, t, s) in enumerate(zip(names, final, sure))])
-            + "\n\nThe score counts bugs fixed and tokens used, and One AI always gets 0.8. These are the learning bugs with new answers. The secret bugs are a separate test.")
+            + "\n\nThe score counts bugs fixed and tokens used, and One AI always gets 0.8. " + about)
+
+    if final:
+        winners_test("final", final, "4. Are the winners really better?", "new answers", ", so this evolution found nothing useful", "These are the learning bugs with new answers. The secret bugs are a separate test.")
     else:
         parts.append("## 4. Are the winners really better?\n\nThe final test isn't finished yet.")
+
+    if secret:
+        winners_test("secret", secret, "5. Do they also win on secret bugs?", "secret bugs", "", "No team ever saw these bugs while it evolved.")
 
     if "## Predictions" in plan:
         parts.append("## What we predicted\n\n" + plan.split("## Predictions")[1].split("\n## ")[0].strip())
@@ -291,6 +297,8 @@ def test():
             xml.dom.minidom.parse(str(out / f"{picture}.svg"))
         assert "fixed the same bugs as each other" in write(groups[0], [], None, library, out)
         assert "1 of the 1 most common winners beat One AI" in write(luck, [], [one, better], library, out)
+        text = write(luck, [], [one, better], library, out, secret=[one, equal])
+        assert "None of the most common winners clearly beat One AI on secret bugs.**" in text and "](secret.svg)" in text and (out / "secret.svg").exists()
         assert "isn't finished yet" in write(luck, [], None, library, out)
     print("ok")
 
@@ -306,7 +314,7 @@ def main():
         return test()
     read = lambda name: json.loads((a.folder / name).read_text(encoding="utf-8")) if (a.folder / name).exists() else None
     library = json.loads((evolve.HERE / "genes.json").read_text(encoding="utf-8"))
-    print(write(read("replays.json"), read("rewinds.json") or [], read("final.json"), library, a.out, a.note, (evolve.HERE / "RESEARCH-PLAN.md").read_text(encoding="utf-8")))
+    print(write(read("replays.json"), read("rewinds.json") or [], read("final.json"), library, a.out, a.note, (evolve.HERE / "RESEARCH-PLAN.md").read_text(encoding="utf-8"), read("secret.json")))
 
 
 if __name__ == "__main__":

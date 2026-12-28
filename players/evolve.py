@@ -17,11 +17,12 @@ LIVING = 4  # of each kind: teams, and AIs that work alone
 TRIES, BETTER = 3, 1.05
 
 
-def load_bugs():
+def load_bugs(folder=None):
+    """The learning bugs, or every bug in another folder."""
     bugs = []
-    for file in sorted(ROOT.glob("bugs/*/bug.json")):
+    for file in sorted(folder.rglob("bug.json") if folder else ROOT.glob("bugs/*/bug.json")):
         bug = json.loads(file.read_text(encoding="utf-8"))
-        if bug["paper"] in ("practice", "retired"):
+        if folder or bug["paper"] in ("practice", "retired"):
             bug["code"] = (file.parent / "broken.py").read_text(encoding="utf-8")
             bugs.append(bug)
     return bugs
