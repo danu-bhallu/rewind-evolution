@@ -2,7 +2,7 @@
 
 Evolves small teams of AIs that fix broken programs, and replays the same evolution with different luck.
 
-*The study started on 27 December 2026. There are no results yet. [The plan](players/RESEARCH-PLAN.md) was written before the first one.*
+**[See the results.](results/README.md)** [The plan](players/RESEARCH-PLAN.md) was written before the first one, and every later change has a date.
 
 By Danish and Aarav.
 
@@ -19,7 +19,24 @@ python players/report.py --test
 
 To ask the AI for new answers, install [Ollama](https://ollama.com) and get `qwen2.5-coder:3b`.
 
+## Repeat the study
+
+You don't need an AI for this: every answer it gave is in `results/`. On a free GitHub computer all replays took about 10 minutes. On Windows it can take hours.
+
+```
+mkdir -p players/runs
+cp results/bank.jsonl players/runs/
+python players/replay.py --offline --children 20 --replays 1-100 --worlds junk clean luck-junk luck-clean --out players/runs/replays.json
+python players/replay.py --offline --children 20 --replays 1-10 --rewind 5 10 20 --out players/runs/rewinds.json
+python players/replay.py --offline --final 5 --out players/runs/replays.json
+python players/report.py
+```
+
+The [20 secret bugs](https://github.com/aarav17022012-prog/secret-bugs) have their own answers in `results/bank-secret.jsonl`. `.github/workflows/secret.yml` shows how they were played.
+
 ## What's inside
+
+- `results/`: all results, the report and every answer of the AI
 
 - `bugs/`: 30 small broken Python programs with their fixes and checks
 - `players/genes.json`: the steps that evolution can use
