@@ -94,6 +94,7 @@ jobs:
           path: players/runs
   final:
     needs: results
+    if: ${{ !cancelled() && needs.results.result == 'success' }}  # one broken computer in a wave must not stop it
     uses: ./.github/workflows/wave.yml
     with: {number: 9, minutes: 300, final: true}
   final-results:
