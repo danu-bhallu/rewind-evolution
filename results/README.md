@@ -68,6 +68,8 @@ They hurt. On answers that weren't used to choose them, winners of the junk worl
 In the junk world, later rewinds didn't clearly agree more, so we found no lock-in point (-8 points from the first rewind point to the last, 95% interval -28 to +12).
 In the clean world, later rewinds agreed more, so the winner gets locked in along the way (+42 points from the first rewind point to the last, 95% interval +15 to +69).
 
+**Added by hand:** part of this rise isn't real lock-in. 87 of the 300 clean futures ran out of changes and ended early. Without them the rise is +23 points (95% interval +2 to +48), with only 6 pasts left to compare.
+
 ![Agreement for each rewind point](lock-in.svg)
 
 | World | Rewound to | Two futures agree | 95% interval |
