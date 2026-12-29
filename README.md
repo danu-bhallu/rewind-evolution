@@ -2,7 +2,7 @@
 
 Evolves small teams of AIs that fix broken programs, and replays the same evolution with different luck.
 
-**[See the results.](results/README.md)** [The plan](players/RESEARCH-PLAN.md) was written before the first one, and every later change has a date.
+**[Read the paper](PAPER.md)** ([PDF](paper.pdf)). It starts with a simple version. **[See the results.](results/README.md)** [The plan](players/RESEARCH-PLAN.md) was written before the first one, and every later change has a date.
 
 By Danish and Aarav.
 
@@ -36,8 +36,8 @@ The [20 secret bugs](https://github.com/aarav17022012-prog/secret-bugs) have the
 
 ## What's inside
 
+- `PAPER.md` and `paper.pdf`: the paper
 - `results/`: all results, the report and every answer of the AI
-
 - `bugs/`: 30 small broken Python programs with their fixes and checks
 - `players/genes.json`: the steps that evolution can use
 - `players/cards.json`: teams designed by hand
