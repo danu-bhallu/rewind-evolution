@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 138" width="680" height="138" role="img" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title>The winning team: fix, check, again</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#191919"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#257de0"/></marker></defs>
+<rect width="680" height="138" fill="#fff"/>
+<rect x="2" y="12" width="120" height="56" rx="6" fill="#eef5fd" stroke="#257de0" stroke-width="1.5"/><text x="62.0" y="36.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Fix</text><text x="62.0" y="53.0" font-size="13" fill="#191919" text-anchor="middle">write a repair</text>
+<rect x="166" y="12" width="120" height="56" rx="6" fill="#eef5fd" stroke="#257de0" stroke-width="1.5"/><text x="226.0" y="36.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Check</text><text x="226.0" y="53.0" font-size="13" fill="#191919" text-anchor="middle">run the example</text>
+<rect x="556" y="12" width="122" height="56" rx="6" fill="#fff" stroke="#191919" stroke-width="1.5"/><text x="617.0" y="44.5" font-size="13" fill="#191919" text-anchor="middle">Hand it in</text>
+<rect x="350" y="82" width="150" height="50" rx="6" fill="#eef5fd" stroke="#257de0" stroke-width="1.5"/><text x="425.0" y="103.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Again</text><text x="425.0" y="120.0" font-size="13" fill="#191919" text-anchor="middle">one more try</text>
+<path d="M125 40H162" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M289 40H552" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="425" y="32" font-size="13" fill="#666666" text-anchor="middle">it works</text>
+<path d="M226 71V99Q226 107 234 107H346" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="288" y="99" font-size="13" fill="#666666" text-anchor="middle">it fails</text>
+<path d="M503 107H609Q617 107 617 99V72" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

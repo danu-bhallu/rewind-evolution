@@ -36,7 +36,7 @@ The [20 secret bugs](https://github.com/aarav17022012-prog/secret-bugs) have the
 
 ## What's inside
 
-- `PAPER.md` and `paper.pdf`: the paper
+- `PAPER.md`, `paper.pdf` and `figures/`: the paper
 - `results/`: all results, the report and every answer of the AI
 - `bugs/`: 30 small broken Python programs with their fixes and checks
 - `players/genes.json`: the steps that evolution can use

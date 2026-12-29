@@ -12,6 +12,10 @@ Now go back to the first recipe and do it all again. **Would you end up with the
 
 We started 100 times from the same recipe. The rules never changed, only the luck: which changes were tried, and which answers the AI happened to give.
 
+![100 lines leave one plain AI and end at 12 different winning teams](figures/same-start.svg)
+
+**Figure 1. Same start, different winners.** Each line is one of the 100 runs without useless steps. Blue runs found something better. Gray runs ended with the plain AI they started from. Section 1 explains the names of the steps.
+
 **What we found:**
 
 1. **Luck matters a lot.** The 100 runs ended with 12 different winners. If you pick two runs, they have the same winner only about 16 times out of 100. With no selection at all it would be about 1 in 100, so evolution isn't pure luck either.
@@ -43,6 +47,21 @@ We evolved small teams that fix broken Python programs, and replayed the same ev
 
 **A team** is a list of steps, for example `fix > check > again`: write a fix, run it on the example, and try again if that failed. There are 14 possible steps: five are Danish's ideas, and an AI wrote the others.
 
+![Fix, then check. If it works, hand it in. If it fails, try again once](figures/winner.svg)
+
+**Figure 2. The team `fix > check > again`.** The evolved team that won most often.
+
+The steps that matter most in this paper:
+
+| Step | What it does |
+| --- | --- |
+| `fix` | Writes a repair |
+| `fix-by-edges` | Writes a repair and thinks about tricky values, such as empty, zero or equal ones |
+| `fix-by-rules` | Writes a repair and compares the code with every rule in the description |
+| `check` | Runs the repair on the example |
+| `again` | If the check failed, starts fresh and writes a new repair |
+| `retry` | If the check failed, writes a new repair after seeing the last one and what happened when it ran |
+
 **Evolution.** Every replay starts from one plain AI (`fix`). A child is its parent with one small change. It lives if it scores at least 5% better than its parent on one half of the bugs and again on the other half. A child that plays exactly like its parent takes its place. The score counts bugs fixed and tokens used, and one plain AI always gets 0.8.
 
 **Two worlds.** In the junk world a team may have steps whose result nothing uses. In the clean world such a child is never born.
@@ -50,6 +69,10 @@ We evolved small teams that fix broken Python programs, and replayed the same ev
 **Replays.** We saved every answer of the AI, up to 8 for each question. Each replay draws its own 3 answers per bug to choose a winner, and the other 5 to score it. So we can repeat every replay exactly, without the AI.
 
 **Rewinds.** For 10 replays in each world we went back to the moment after child 5, 10 and 20, and played 10 new futures from each: 600 futures.
+
+![A loop: change one step, test, keep it if better, up to 20 children, then rewind to the start](figures/evolution.svg)
+
+**Figure 3. One evolution, then the rewind.** If a child is gone, its parent stays and gets another try. We repeat all of this 100 times in each world.
 
 **Blind luck.** The same changes with no selection: every child lives and the winner is picked at random. Without this we couldn't tell evolution repeating itself from chance.
 
@@ -66,6 +89,10 @@ We evolved small teams that fix broken Python programs, and replayed the same ev
 
 None of 1,000 blind sets of the same size agreed as often as the real replays, in either world. By the rule in our plan, evolution repeats itself more than chance in both.
 
+![Two runs agree 16.3% of the time in the clean world and 64.0% in the junk world, against 1.1% and 30.9% with no selection](figures/agreement.svg)
+
+**Figure 4. How often two runs end with the same team.** Gray shows blind luck: the same changes, but no selection.
+
 But the two numbers mean different things. In the junk world the common winner is the starting point itself. If we leave out replays that ended as one plain AI, the junk world agrees 42% of the time (only 21 replays) and the clean world 19% (79 replays). We added this look after seeing the results.
 
 | Junk world | Wins | Clean world | Wins |
@@ -80,11 +107,15 @@ Useless steps are removed before we compare teams. The other 16 clean winners we
 
 ### 2.2 Useless steps hurt
 
-On answers that weren't used to choose them, junk winners scored 0.820 and clean winners 0.885. The difference is -0.065 (95% interval -0.079 to -0.051).
+On answers that weren't used to choose them, junk winners scored 0.820 and clean winners 0.885. The difference is −0.065 (95% interval −0.079 to −0.051).
 
 **Why?** We looked at this after seeing the results. In the junk world, 1,410 of the 2,000 children were the same team as their parent once useless steps were removed. Only about 4 of the 20 children in a replay were designs that replay hadn't seen before. In the clean world it was about 17. So junk didn't make teams worse by itself. It used up evolution's tries.
 
 This is partly what one would expect from our rules, and we say so. What we add is how big it was: evolution got past one plain AI in 21 of 100 replays with junk, and in 79 of 100 without.
+
+![79 of 100 clean runs got past the start, and 21 of 100 junk runs](figures/stuck.svg)
+
+**Figure 5. Useless steps get evolution stuck.** Each square is one run.
 
 ### 2.3 When is the winner decided?
 
@@ -93,11 +124,15 @@ How often two futures of the same past end with the same team:
 | World | After child 5 | After child 10 | After child 20 | Rise |
 | --- | --- | --- | --- | --- |
 | Clean | 28% | 44% | 70% | +42 points (95% interval +15 to +69) |
-| Junk | 67% | 70% | 59% | -8 points (-28 to +12) |
+| Junk | 67% | 70% | 59% | −8 points (−28 to +12) |
 
 In the clean world the later we rewind, the more often the futures agree. We see a gradual rise, not one moment. With only 10 pasts, the size of the rise is uncertain.
 
 **Part of this rise isn't real lock-in.** 87 of the 300 clean futures ended early, because they had no changes left to try, and that makes futures agree. We saw this after the results. Without those 87, the futures still agree more after later rewinds (27%, 38% and 50%), but the rise is about half as big: +23 points (95% interval +2 to +48), with only 6 pasts left to compare. So this is a sign, not a proof.
+
+![Agreement after later rewinds rises in the clean world and doesn't in the junk world](figures/rewind.svg)
+
+**Figure 6. How often two futures of the same past agree.** The pale line leaves out runs that ended early because nothing was left to try.
 
 ### 2.4 Do different winners fix the same bugs?
 
@@ -134,6 +169,10 @@ No team saw these 20 bugs while it evolved. Each team played every bug 20 times.
 Only `fix > check > again` passes our rule. It fixed more tries than one plain AI on 12 of the 20 bugs, and fewer on none. It was also the evolved team that won the most replays: 32, just ahead of `fix-by-edges` with 30.
 
 The best team on the learning bugs, `fix-by-edges > check > again`, came second here and doesn't pass. `fix-by-edges` alone lost its whole lead. `fix > check > retry` never lost a fix that one plain AI had, but it won only 13 extra ones in 400 tries, and each fix cost 65% more tokens. That cost is what pulls its interval below 0.8. Not passing doesn't prove that a team is no better: with 20 bugs the intervals are wide.
+
+![Scores with intervals. Three teams pass on the known bugs, only fix, check, again on the secret bugs](figures/tests.svg)
+
+**Figure 7. The four evolved teams in both tests.** A team is clearly better only if its whole line is to the right of 0.8.
 
 ## 3. What we predicted
 

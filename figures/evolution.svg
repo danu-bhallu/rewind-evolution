@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" width="680" height="268" role="img" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title>One evolution, and the rewind to the start</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#191919"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#257de0"/></marker></defs>
+<rect width="680" height="268" fill="#fff"/>
+<rect x="2" y="82" width="108" height="56" rx="6" fill="#eef5fd" stroke="#257de0" stroke-width="1.5"/><text x="56.0" y="106.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Start</text><text x="56.0" y="123.0" font-size="13" fill="#191919" text-anchor="middle">one plain AI</text>
+<rect x="144" y="82" width="108" height="56" rx="6" fill="#fff" stroke="#191919" stroke-width="1.5"/><text x="198.0" y="106.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Change</text><text x="198.0" y="123.0" font-size="13" fill="#191919" text-anchor="middle">one small step</text>
+<rect x="286" y="82" width="108" height="56" rx="6" fill="#fff" stroke="#191919" stroke-width="1.5"/><text x="340.0" y="106.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Test</text><text x="340.0" y="123.0" font-size="13" fill="#191919" text-anchor="middle">on broken code</text>
+<rect x="428" y="82" width="108" height="56" rx="6" fill="#fff" stroke="#191919" stroke-width="1.5"/><text x="482.0" y="106.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Better?</text><text x="482.0" y="123.0" font-size="13" fill="#191919" text-anchor="middle">on both halves</text>
+<rect x="570" y="44" width="108" height="46" rx="6" fill="#eef5fd" stroke="#257de0" stroke-width="1.5"/><text x="624.0" y="71.5" font-size="13" fill="#191919" text-anchor="middle">Yes: it lives</text>
+<rect x="570" y="130" width="108" height="46" rx="6" fill="#f4f4f4" stroke="#a9a9a9" stroke-width="1.5"/><text x="624.0" y="157.5" font-size="13" fill="#191919" text-anchor="middle">No: it&#x27;s gone</text>
+<path d="M113 110H140" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M255 110H282" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M397 110H424" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M539 104L565 74" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M539 116L565 146" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M624.0 42V24Q624.0 16 616.0 16H206.0Q198.0 16 198.0 24V78" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="318" y="6" width="150" height="20" fill="#fff"/>
+<text x="393" y="21" font-size="13" fill="#666666" text-anchor="middle">up to 20 children</text>
+<path d="M482.0 141V202" fill="none" stroke="#191919" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="388" y="206" width="188" height="46" rx="6" fill="#fff" stroke="#191919" stroke-width="1.5"/><text x="482.0" y="233.5" font-size="13" fill="#191919" text-anchor="middle">Write down the winner</text>
+<text x="472.0" y="176" font-size="13" fill="#666666" text-anchor="end">after the last child</text>
+<path d="M385 229H64.0Q56.0 229 56.0 221V142" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="218" y="220" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">Rewind: same start, new luck</text>
+</svg>

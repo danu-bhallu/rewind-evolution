@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 254" width="680" height="254" role="img" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<title>Scores of the evolved teams in both tests</title>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#191919"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#257de0"/></marker></defs>
+<rect width="680" height="254" fill="#fff"/>
+<text x="196" y="16" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Bugs they evolved on</text>
+<path d="M224.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="224.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">0.6</text>
+<path d="M336.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="336.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">1.0</text>
+<path d="M392.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="392.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">1.2</text>
+<path d="M280.0 46V204" fill="none" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="280.0" y="38" font-size="11.5" fill="#666666" text-anchor="middle">one plain AI: 0.8</text>
+<path d="M288.4 68H333.2" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="305.2" cy="68" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<path d="M263.2 108H386.4" fill="none" stroke="#a9a9a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="305.2" cy="108" r="6" fill="#a9a9a9" stroke="#fff" stroke-width="2"/>
+<path d="M291.2 148H341.6" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="310.8" cy="148" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<path d="M285.6 188H406.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="327.6" cy="188" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="450" y="16" font-size="14" fill="#191919" text-anchor="start" font-weight="600">20 secret bugs</text>
+<path d="M478.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="478.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">0.6</text>
+<path d="M590.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="590.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">1.0</text>
+<path d="M646.0 46V204" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="646.0" y="222" font-size="11.5" fill="#666666" text-anchor="middle">1.2</text>
+<path d="M534.0 46V204" fill="none" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="534.0" y="38" font-size="11.5" fill="#666666" text-anchor="middle">one plain AI: 0.8</text>
+<path d="M556.4 68H629.2" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="587.2" cy="68" r="6" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<path d="M472.4 108H590.0" fill="none" stroke="#a9a9a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="528.4" cy="108" r="6" fill="#a9a9a9" stroke="#fff" stroke-width="2"/>
+<path d="M522.8 148H567.6" fill="none" stroke="#a9a9a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="550.8" cy="148" r="6" fill="#a9a9a9" stroke="#fff" stroke-width="2"/>
+<path d="M528.4 188H640.4" fill="none" stroke="#a9a9a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="573.2" cy="188" r="6" fill="#a9a9a9" stroke="#fff" stroke-width="2"/>
+<text x="0" y="72" font-size="12.5" fill="#191919" text-anchor="start">fix &gt; check &gt; again</text>
+<text x="0" y="112" font-size="12.5" fill="#191919" text-anchor="start">fix-by-edges</text>
+<text x="0" y="152" font-size="12.5" fill="#191919" text-anchor="start">fix &gt; check &gt; retry</text>
+<text x="0" y="192" font-size="12.5" fill="#191919" text-anchor="start">fix-by-edges &gt; check &gt; again</text>
+<text x="436" y="246" font-size="12" fill="#666666" text-anchor="middle">Score, and its 99% interval</text>
+<circle cx="7" cy="242" r="6" fill="#257de0"/>
+<text x="19" y="246" font-size="12" fill="#191919" text-anchor="start">clearly better</text>
+<circle cx="117" cy="242" r="6" fill="#a9a9a9"/>
+<text x="129" y="246" font-size="12" fill="#191919" text-anchor="start">not clear</text>
+</svg>
