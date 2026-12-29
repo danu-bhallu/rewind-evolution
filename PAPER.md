@@ -1,4 +1,4 @@
-# Rewind Evolution: does the same AI team win every time?
+# Evolution Plays Dice: does the same AI team win every time?
 
 **Danish and Aarav** · 29 December 2026
 
@@ -70,13 +70,13 @@ The steps that matter most in this paper:
 
 **Rewinds.** For 10 replays in each world we went back to the moment after child 5, 10 and 20, and played 10 new futures from each: 600 futures.
 
-![A loop: change one step, test, keep it if better, up to 20 children, then rewind to the start](figures/evolution.svg)
-
-**Figure 3. One evolution, then the rewind.** If a child is gone, its parent stays and gets another try. We repeat all of this 100 times in each world.
-
 **Blind luck.** The same changes with no selection: every child lives and the winner is picked at random. Without this we couldn't tell evolution repeating itself from chance.
 
 **Rules first.** The questions, the measures and the rules for judging them were public before the first result of the study. The rule for the secret bugs came later: after the main study, but before that test. Every change is dated in the plan.
+
+![A loop: change one step, test, keep it if better, up to 20 children, then rewind to the start](figures/evolution.svg)
+
+**Figure 3. One evolution, then the rewind.** If a child is gone, its parent stays and gets another try. We repeat all of this 100 times in each world.
 
 ## 2. Results
 
@@ -215,6 +215,7 @@ We only tested one small AI on one kind of task. We don't know if this holds for
 
 **Other neighbours:**
 
+- [Evolution or Illusion?](https://arxiv.org/abs/2609.19799) ran evolutions of programs with 40 seeds. The method that looked best could change with the number of seeds. It compared scores, not designs.
 - [Digital Red Queen](https://arxiv.org/abs/2601.03335) compared 96 evolutions of programs from different starting programs. Their behaviour became more alike, but their code didn't.
 - [What Do Evolutionary Coding Agents Evolve?](https://arxiv.org/abs/2605.20086) studied 121 evolutions of programs by AI models, and asked for single breakthrough steps again.
 - [Mutation Without Variation](https://arxiv.org/abs/2606.05408) let AI models change programs again and again without choosing the best, and saw the same forms come back.
@@ -222,7 +223,7 @@ We only tested one small AI on one kind of task. We don't know if this holds for
 - [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) found that automatically designed AI teams rarely beat one AI that gets the same budget.
 - [Evolving Agent Teams](https://arxiv.org/abs/2610.36848) improves teams of coding agents, with two runs per setting.
 
-**What is new here is the combination.** To our knowledge, no earlier study replays the evolution of AI teams many times from the same start and from points in the middle, and compares how often the same team wins with blind luck. We searched the web on 25, 26, 27 and 28 December 2026. We could have missed something.
+**What is new here is the combination.** To our knowledge, no earlier study replays the evolution of AI teams many times from the same start and from points in the middle, and compares how often the same team wins with blind luck. We searched until 29 December 2026, but may have missed something.
 
 ## 7. Repeat it yourself
 
