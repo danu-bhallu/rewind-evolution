@@ -2,9 +2,11 @@
 
 Evolves small teams of AIs that fix broken programs, and replays the same evolution with different luck.
 
-**[Read the paper: Evolution Plays Dice](PAPER.md)** ([PDF](paper.pdf)). It starts with a simple version. **[See the results.](results/README.md)** [The plan](players/RESEARCH-PLAN.md) was written before the first one, and every later change has a date.
+**[Read the paper: Evolution Plays Dice](PAPER.md)** ([PDF](paper.pdf), [Zenodo](https://doi.org/10.5281/zenodo.25750353)). It starts with a simple version. **[See the results.](results/README.md)** [The plan](players/RESEARCH-PLAN.md) was written before the first one, and every later change has a date.
 
 By Danish and Aarav.
+
+To cite it: Danish and Aarav (2026). *Evolution Plays Dice: does the same AI team win every time?* Zenodo. https://doi.org/10.5281/zenodo.25750353
 
 ## Check the code
 
